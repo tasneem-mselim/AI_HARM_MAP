@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Harms: Taxonomy, Dataset and Real-World Map</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Instrument+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="top" aria-label="Sections"><div class="wrap"><a class="brandlink" href="#">AI Harm Map</a><a href="#contrib">Contributions</a><a href="#taxonomy">Taxonomy</a><a href="#pipeline">Pipeline</a><a href="#map">Map</a><a href="#phtkg">PHTKG</a><a href="#examples">Examples</a><a href="#civil">Civil society</a><button id="theme" type="button" aria-label="Toggle bright or dark theme">☀/🌙</button></div></nav>
+<header class="hero">
+  <svg class="dots" viewBox="0 0 340 340" aria-hidden="true">
+    <g id="d"></g>
+  </svg>
+  <div class="wrap">
+    <h1>AI Harms: Taxonomy, Dataset and Real-World Map</h1>
+    <p class="sub">The first automated, source-linked map of AI harm: 2,470 cases from 2021–2026 news, placed across 80 countries.</p>
+    <div class="affil">Ethical AI Alliance · BASIRA Lab, Imperial College London</div>
+    <div class="btns">
+      <a class="btn primary" href="https://ethicalaialliance.org/ai-harm-map">Open the map</a>
+      <!-- <a class="btn" href="#paper">Paper (PDF)</a> -->
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+<section id="authors"><h2>Authors</h2><div class="team" id="team"></div></section>
+
+<section id="abstract">
+  <h2>Abstract</h2>
+  <p>Artificial intelligence (AI) harms are increasingly reported worldwide, yet no global infrastructure systematically maps their distribution. In contrast, humanitarian crises are monitored through established networks that continuously collect, structure, and visualize evidence on global maps. Evidence of AI harm, however, remains scattered across news reports. Existing AI-incident resources are also largely manually curated, focus on incidents instead of harms, and list cases without automatically locating or mapping them. As a result, chronic and infrastructural AI harms are largely missing, and the global distribution of AI harm remains invisible. To address that, we present the first automated <b>AI Harm Map</b>, a traceable pipeline that turns news reports into a public global map. It rests on a novel harm-centered taxonomy, anchored to 56 human-verified cases and 1,162 human-annotated harm reports. Building on this reference dataset, we scale coverage through automated retrieval, keyword-gated filtering, and LLM-based classification over a 2021–2026 news corpus, yielding 2,470 AI harm cases. To preserve the relational, temporal, and data provenance structure of these cases, we introduce PHTKG, a data provenance-aware temporal hypergraph that jointly models multi-role relationships, temporal dynamics, and evidence reliability, outperforming graph and hypergraph baselines on a chronological benchmark. On a chronological held-out benchmark of 174 events, our PHTKG outperforms the strongest of seven baselines by 7.4 AUC points. The enriched JSON output of PHTKG generates the public interactive AI Harm Map, geolocating 2,325 of 2,470 cases across 80 countries; 145 cases cannot be assigned to a single country, including regional and global cases. Our map reveals that subcategory prevalence varies sharply by geography: weapons-related harms are least US-centered (30% US vs 51%–65% other regions) and clustered in conflict-affected regions (Iran, Palestine, Russia and Ukraine), a pattern that holds when using only locations named in the reports.</p>
+  <div class="stats">
+    <div class="stat"><b>2,470</b><span>harm cases, 2021–2026</span></div>
+    <div class="stat"><b>2,325</b><span>cases placed on the map</span></div>
+    <div class="stat"><b>80</b><span>countries</span></div>
+    <div class="stat"><b>22</b><span>subcategories, 5 categories</span></div>
+    <div class="stat"><b>+7.4</b><span>AUC over HYPER</span></div>
+  </div>
+</section>
+
+<section id="contrib">
+  <h2>Contributions</h2>
+  <ol class="contrib">
+    <li><b>Harm-centered taxonomy.</b> 5 categories and 22 subcategories that treat harm, not incident, as the unit, so chronic and infrastructural harms are included.</li>
+    <li><b>Dataset.</b> 2,470 real-world AI harm cases from 2021–2026 news, anchored to 56 human-verified seeds and 1,162 human-annotated reports.</li>
+    <li><b>PHTKG.</b> A provenance-aware temporal hypergraph that represents each event as a seven-role hyperedge and models structure, time, evidence reliability and recurrence.</li>
+    <li><b>AI Harm Map.</b> A public, dynamic, source-linked map of 2,325 cases across 80 countries.</li>
+  </ol>
+</section>
+
+
+<section id="taxonomy">
+  <h2>Taxonomy</h2>
+  <p>First, we establish a taxonomy and a human-verified reference dataset that anchor subsequent automated collection and evaluation.</p>
+
+  <figure class="taxfig">
+    <div class="tx">
+      <div class="row" style="--c:#332288">
+        <div class="rh">Compute / model behavior</div>
+        <div class="chips">
+          <span class="chip mk i">1.1 Representational</span>
+          <span class="chip mk i">1.2 Allocative</span>
+          <span class="chip mk i">1.3 Misinformation / info hazard</span>
+          <span class="chip mk i">1.4 Malicious use</span>
+          <span class="chip mk i">1.5 Human–computer interaction</span>
+          <span class="chip mk i">1.6 Quality of service</span>
+          <span class="chip mk i">1.7 Physical safety</span>
+          <span class="chip mk i">1.8 Interpersonal / relational</span>
+        </div>
+      </div>
+      <div class="row" style="--c:#117733">
+        <div class="rh">Energy / land</div>
+        <div class="chips">
+          <span class="chip mk a">2.1 Environmental resource</span>
+          <span class="chip mk o">2.2 Land use and siting</span>
+          <span class="chip mk a">2.3 Resource extraction</span>
+        </div>
+      </div>
+      <div class="row" style="--c:#999933">
+        <div class="rh">Labor</div>
+        <div class="chips">
+          <span class="chip mk o">3.1 Data labor exploitation</span>
+          <span class="chip mk a">3.2 Algorithmic management</span>
+          <span class="chip mk i">3.3 Job displacement / quality</span>
+        </div>
+      </div>
+      <div class="row" style="--c:#88CCEE">
+        <div class="rh">Data</div>
+        <div class="chips">
+          <span class="chip mk i">4.1 Privacy violation</span>
+          <span class="chip mk a">4.2 Surveillance</span>
+          <span class="chip mk a">4.3 Data rights / consent</span>
+          <span class="chip mk i">4.4 Creative / IP appropriation</span>
+        </div>
+      </div>
+      <div class="row" style="--c:#882255">
+        <div class="rh">Deployment context / weapons</div>
+        <div class="chips">
+          <span class="chip mk o">5.1 Autonomous weapons / targeting</span>
+          <span class="chip mk o">5.2 Military decision support</span>
+          <span class="chip mk o">5.3 Accountability gap</span>
+          <span class="chip mk o">5.4 Supply chain / investor complicity</span>
+        </div>
+      </div>
+      <div class="legend">
+        <span class="mk i">Inherited (11)</span>
+        <span class="mk a">Adapted (5)</span>
+        <span class="mk o">Original (6)</span>
+      </div>
+    </div>
+    <figcaption><b>Figure 1.</b> The AI Harm Map taxonomy: 5 categories and 22 subcategories. Colors indicate categories; markers show each subcategory’s verdict: <i>Inherited</i>, <i>Adapted</i>, or <i>Original</i>.</figcaption>
+  </figure>
+</section>
+
+<section id="pipeline">
+  <h2>Pipeline</h2>
+  <figure class="fig">
+    <img src="fig/pipeline.png" alt="AI Harm Map pipeline: data collection and verification, PHTKG modeling, and the resulting knowledge graph and dynamic map" loading="lazy">
+    <p><b>Figure 2.</b> News articles are retrieved from 27 sources, filtered by keyword co-occurrence, and classified by an LLM against the taxonomy. PHTKG then models each case as a seven-role temporal hyperedge, and the enriched output feeds the knowledge graph and the public map. Every record keeps its evidence span and source link.</p>
+  </figure>
+</section>
+
+<section id="map">
+  <h2>The map</h2>
+  <figure class="fig">
+    <img src="fig/full_map.png" alt="World map of 2,325 AI harm cases across 80 countries, colored by taxonomy category" loading="lazy">
+    <p><b>Figure 3.</b> The AI Harm Map shows 2,325 cases across 80 countries, colored by category. Dots are scattered within each country, so they show which country a case concerns, not where the incident happened.</p>
+  </figure>
+</section>
+
+
+<section id="phtkg">
+  <h2>PHTKG results</h2>
+  <p>Task: separate observed events from corrupted ones on 174 chronologically held-out events. AUC is mean ± 95% CI over 10 seeds.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Method</th><th>AUC</th><th>AUPRC</th><th>F1</th><th>MCC</th></tr></thead>
+    <tbody>
+      <tr><td>ComplEx</td><td>50.2 ± 4.6</td><td>24.3</td><td>40.2</td><td>3.9</td></tr>
+      <tr><td>DistMult</td><td>50.7 ± 4.3</td><td>27.6</td><td>37.7</td><td>2.9</td></tr>
+      <tr><td>RotatE</td><td>53.8 ± 3.0</td><td>26.1</td><td>38.3</td><td>8.2</td></tr>
+      <tr><td>Temporal-SetTransformer</td><td>65.3 ± 7.0</td><td>28.8</td><td>36.2</td><td>2.7</td></tr>
+      <tr><td>SetTransformer-HG</td><td>70.8 ± 3.4</td><td>27.5</td><td>37.1</td><td>1.8</td></tr>
+      <tr><td>DeepSets-HG</td><td>76.4 ± 5.9</td><td>31.8</td><td>44.2</td><td>18.9</td></tr>
+      <tr><td>HYPER</td><td>87.4 ± 2.3</td><td>41.6</td><td>44.5</td><td>47.2</td></tr>
+      <tr class="ours"><td>PHTKG (ours)</td><td>94.8 ± 1.2</td><td>64.3</td><td>79.4</td><td>72.7</td></tr>
+    </tbody></table></div>
+  <p class="note">A fine-tuned text-only BERT control reaches 91.3 ± 3.2 AUC, with an interval that overlaps PHTKG. Text carries much of the signal on this task. PHTKG adds entity history, provenance weighting and next-year recurrence.</p>
+</section>
+<!-- 
+<section id="findings">
+  <h2>What the map shows</h2>
+  <p>Share of each category’s placed cases located in the United States. Weapons harm is the least US-centered.</p>
+  <div class="bars" role="list">
+    <div class="bar" role="listitem"><span>Energy / land</span><span class="t"><u style="width:65%;background:var(--c3)"></u></span><b>65%</b></div>
+    <div class="bar" role="listitem"><span>Data</span><span class="t"><u style="width:55%;background:var(--c2)"></u></span><b>55%</b></div>
+    <div class="bar" role="listitem"><span>Labor</span><span class="t"><u style="width:52%;background:var(--c4)"></u></span><b>52%</b></div>
+    <div class="bar" role="listitem"><span>Compute</span><span class="t"><u style="width:51%;background:var(--c1)"></u></span><b>51%</b></div>
+    <div class="bar" role="listitem"><span>Weapons</span><span class="t"><u style="width:30%;background:var(--c5)"></u></span><b>30%</b></div>
+  </div>
+  <div class="finds">
+    <div><h3>Conflict-driven geography</h3><p>Weapons harm clusters in Ukraine, Palestine, Russia and Iran, and accounts for 42–68% of category tags there against a 6% baseline.</p></div>
+    <div><h3>Use and supply are apart</h3><p>AI used in conflict is reported where fighting occurs. Supply and financing (5.4) is named mainly in the US and Israel.</p></div>
+    <div><h3>New harms arrive abruptly</h3><p>Energy / land grew from 2% of cases in 2023 to 12% in partial 2026 as data-center build-out entered AI-harm reporting.</p></div>
+    <div><h3>Actors cross borders</h3><p>OpenAI appears in 17 countries and 18 of 22 subcategories. Clearview AI appears in 6 countries but only 3 data-harm subcategories.</p></div>
+  </div>
+  <p class="note">The map shows reported harm, not incidence. English-language news and a 55% US share mean empty regions are gaps in reporting. Treat small counts as lower bounds.</p>
+</section> -->
+
+<section id="examples">
+  <h2>Dataset Samples</h2>
+  <p>Five samples each belong to a different category.</p>
+  <div class="hscroll" tabindex="0" aria-label="Dataset examples">
+    <article class="ex"><h3>R001 · Defense psychological operations</h3>
+      <dl><dt>Source</dt><dd>972mag.com, 2026-06-04</dd><dt>Country</dt><dd>Israel</dd><dt>Organization</dt><dd>Defense Ministry of Israel</dd><dt>Affected group</dt><dd>Soldiers and defense officials</dd><dt>Action</dt><dd>Train personnel in psychological operations</dd><dt>Consequence</dt><dd>Manipulate public opinion in Israel and abroad</dd><dt>Label</dt><dd>1.3 Misinformation / information hazard (acute)</dd><dt>Neighbors</dt><dd>R931 (0.98), R494 (0.96)</dd></dl></article>
+    <article class="ex"><h3>COMPAS recidivism scores</h3>
+      <dl><dt>Source</dt><dd>ProPublica, <i>Machine Bias</i>, 2016</dd><dt>Place</dt><dd>Broward County, Florida</dd><dt>Finding</dt><dd>Black defendants were flagged high risk at nearly twice the rate of white defendants, relative to actual reoffense.</dd><dt>Labels</dt><dd>1.1 Representational, 1.2 Allocative</dd><dt>Status</dt><dd>Occurred. One of the 56 human-verified reference cases.</dd></dl></article>
+    <article class="ex"><h3>Lavender and The Gospel, Gaza</h3>
+      <dl><dt>Source</dt><dd>+972 Magazine, 2024</dd><dt>Place</dt><dd>Gaza</dd><dt>Finding</dt><dd>AI systems generated lists of potential targets with minimal human review before strikes.</dd><dt>Labels</dt><dd>5.1 Autonomous weapons / targeting, 5.3 Accountability gap</dd><dt>Status</dt><dd>Base facts occurred. The AI’s causal role is contested and recorded as an allegation.</dd></dl></article>
+    <article class="ex"><h3>R916 · Neighbor of R1148</h3><dl><dt>AI system</dt><dd>Universal Forensic Extraction Device</dd><dt>Year</dt><dd>2021</dd><dt>Similarity</dt><dd>0.9946</dd></dl></article>
+    <article class="ex"><h3>R816 · Neighbor of R1148</h3><dl><dt>AI system</dt><dd>Facial recognition ad-targeting system</dd><dt>Year</dt><dd>2021</dd><dt>Similarity</dt><dd>0.9945</dd></dl></article>
+    <article class="ex"><h3>R1156 · Neighbor of R1148</h3><dl><dt>AI system</dt><dd>ShotSpotter</dd><dt>Year</dt><dd>2021</dd><dt>Similarity</dt><dd>0.9931</dd></dl></article>
+  </div>
+</section>
+
+<section id="civil">
+  <h2>Civil society work</h2>
+  <p>We have presented the AI Harm Map at conferences and to AI governance and human-rights practitioners, including UN agencies and international digital-rights organizations. The response has been consistently strong. Their feedback shaped the taxonomy, and their requests to document harms in their own contexts are why the dataset is built as a shared evidence base that practitioners can verify and extend.</p>
+  <ul class="logos" aria-label="Organizations and conferences where we presented">
+    <li><img src="fig/logos/un.png" alt="United Nations" loading="lazy"></li>
+    <li><img src="fig/logos/org2.png" alt="Organization 2" loading="lazy"></li>
+    <li><img src="fig/logos/org3.png" alt="Conference 3" loading="lazy"></li>
+    <li><img src="fig/logos/org4.png" alt="Conference 4" loading="lazy"></li>
+  </ul>
+</section>
+
+<section id="resources">
+  <h2>Resources</h2>
+  <p>To use the map or data, cite the paper below and credit the Ethical AI Alliance.</p>
+  <p id="code"><b>Code and data:</b> released under AGPL-3.0 and CC BY-SA 4.0 with attribution to the authors and the Ethical AI Alliance.</p>
+</section>
+
+<section id="cite" style="border-bottom:0">
+  <h2>Citation</h2>
+<pre>@inproceedings{aiharmmap2027,
+  title     = {AI Harms: Taxonomy, Dataset and Real-World Map},
+  author    = {Ikram and Tasneem and Murad and Rosa and Faran and Mubarak and Asma and Dominiska and Islem},
+  booktitle = {arXiv},
+  year      = {2027}
+}</pre>
+</section>
+</main>
+<footer><div class="wrap">Developed with the Ethical AI Alliance and the BASIRA Lab, Imperial College London.</div></footer>
+<script src="script.js" defer></script>
+</body>
+</html>
